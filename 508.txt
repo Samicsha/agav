@@ -1,0 +1,55 @@
+================================================================================
+PR DETAILS FOR ISSUE #508
+================================================================================
+
+Target Repository: prapaa-ai/agav
+Base Branch:       beta
+Compare Branch:    docs/cursor-terminal-guide
+
+--------------------------------------------------------------------------------
+PR TITLE:
+--------------------------------------------------------------------------------
+docs: document Cursor embedded-terminal and headless Agav compatibility (#508)
+
+--------------------------------------------------------------------------------
+COMMIT MESSAGE:
+--------------------------------------------------------------------------------
+docs: document Cursor embedded-terminal and headless Agav compatibility (#508)
+
+--------------------------------------------------------------------------------
+PR DESCRIPTION (Copy & paste into GitHub description box):
+--------------------------------------------------------------------------------
+## Summary
+
+Documents a reproducible walkthrough for running Agav inside Cursor's embedded terminal pane (`xterm.js` pseudoterminal), covering both interactive TUI checks and headless execution with stream separation.
+
+## Changes
+
+- **Added guide:** `docs/docs/guides/cursor-terminal.md`
+  - Defines the clear boundary between terminal compatibility and native IDE/Codex extension integration.
+  - Documents verified interactive checks: input handling after idle, window resize coalescing by Ink, mouse selection & copying, turn cancellation with `Esc`, and clean exit.
+  - Documents headless CLI execution: review-only invocation (`agav run --deny-writes`), pipe mode with `stdout` / `stderr` separation (`agav -P`), and built-in tool registry boundaries.
+  - Includes Cursor-specific terminal notes (font Unicode glyphs and URL display format).
+- **Navigation:** Registered the guide in `docs/docs/guides/index.md`.
+
+## Acceptance & Verification
+
+- [x] Specifies the exact reproduction environment (Cursor xterm.js pseudoterminal, Node.js runtime, project root).
+- [x] Documents observable interactive behaviors (idle input, resize redraw, mouse context menu, Esc cancel, clean process exit).
+- [x] Documents headless commands with clean stdout/stderr stream separation and exit codes.
+- [x] Clarifies that headless mode uses the built-in registry and intentionally excludes interactive TUI widgets.
+- [x] Pure documentation changes — zero modifications to runtime code, zero risk of regression.
+
+Fixes #508
+
+--------------------------------------------------------------------------------
+TERMINAL COMMANDS TO RUN ON YOUR / YOUR FRIEND'S MACHINE:
+--------------------------------------------------------------------------------
+# 1. Apply the changes (if not already applied)
+node apply-508.js
+
+# 2. Create the branch, stage, commit, and push
+git checkout -b docs/cursor-terminal-guide
+git add docs/docs/guides/cursor-terminal.md docs/docs/guides/index.md
+git commit -m "docs: document Cursor embedded-terminal and headless Agav compatibility (#508)"
+git push origin docs/cursor-terminal-guide
